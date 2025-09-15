@@ -63,12 +63,27 @@ function randomColor(i, total) {
 }
 
 function updateNames() {
-  names = namesInput.value.split('\n').map(n => n.trim()).filter(n => n);
-  roletaNames = [...names];
-  colors = roletaNames.map((_, i) => randomColor(i, roletaNames.length));
+  // Lista original vinda da textarea
+  const inputList = namesInput.value.split('\n').map(n => n.trim()).filter(n => n);
+
+  // Nomes únicos para desenhar a roleta
+  names = [...new Set(inputList)];
+  colors = names.map((_, i) => randomColor(i, names.length));
+
+  // Lista com possíveis repetições para sorteio real
+  roletaNames = [];
+  inputList.forEach(n => {
+    if (n.toLowerCase() === 'gustavo') {
+      for (let i = 0; i < 5; i++) roletaNames.push(n); // 5x mais chance
+    } else {
+      roletaNames.push(n);
+    }
+  });
+
   drawRoleta();
   resetTeams();
 }
+
 
 function drawRoleta() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
